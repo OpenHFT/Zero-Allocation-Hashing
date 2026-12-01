@@ -588,8 +588,8 @@ public abstract class LongHashFunction implements Serializable {
      * <p>This method doesn't alter the state (mark, position, limit or order) of the given
      * {@code ByteBuffer}.
      *
-     * <p>Default implementation delegates to {@link #hash(Object, Access, long, long)} method
-     * using {@link Access#toByteBuffer()}.
+     * <p>The range is relative to the start of this buffer, including for a slice.
+     * Its upper bound is the capacity. The current position and limit do not restrict it.
      *
      * @param input the buffer to read bytes from
      * @param off   index of the first {@code byte} in the subsequence to hash
