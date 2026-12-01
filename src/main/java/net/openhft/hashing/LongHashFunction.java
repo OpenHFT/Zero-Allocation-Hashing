@@ -609,6 +609,13 @@ public abstract class LongHashFunction implements Serializable {
         } else if (input instanceof DirectBuffer) {
             return unsafeHash(null, ((DirectBuffer) input).address() + off, len);
         } else {
+            final byte[] hb = Util.heapBufferArray(input);
+            if (hb != null) {
+                final int arrayOffset = Util.heapBufferArrayOffset(input);
+                if (arrayOffset >= 0 && (long) arrayOffset + input.capacity() <= hb.length) {
+                    return unsafeHash(hb, BYTE_BASE + arrayOffset + off, len);
+                }
+            }
             return hash(input, ByteBufferAccess.INSTANCE, off, len);
         }
     }

@@ -55,6 +55,7 @@ Negative lengths or offsets, or slices that extend past the array end, raise `In
 * `hashBytes(buffer)` hashes the bytes between the position and the limit.
 The overloads with explicit offsets accept a range up to the buffer's capacity.
 Offsets in a slice start at the beginning of that slice. Both forms preserve the caller's mark, position, limit and byte order.
+Explicit ranges through capacity on read-only heap buffers read the backing array directly without allocating a duplicate view.
 
 === Thread Safety
 

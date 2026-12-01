@@ -1023,6 +1023,14 @@ public abstract class LongTupleHashFunction implements Serializable {
         } else if (input instanceof DirectBuffer) {
             unsafeHash(f, null, ((DirectBuffer) input).address() + off, len, result);
         } else {
+            final byte[] hb = Util.heapBufferArray(input);
+            if (hb != null) {
+                final int arrayOffset = Util.heapBufferArrayOffset(input);
+                if (arrayOffset >= 0 && (long) arrayOffset + input.capacity() <= hb.length) {
+                    unsafeHash(f, hb, BYTE_BASE + arrayOffset + off, len, result);
+                    return;
+                }
+            }
             f.hash(input, BYTE_BUF_ACCESS, off, len, result);
         }
     }
