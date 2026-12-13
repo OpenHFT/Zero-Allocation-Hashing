@@ -62,6 +62,12 @@ public class ReadOnlyBufferCapacityHashTest {
         ThreadMXBean bean = (ThreadMXBean) ManagementFactory.getThreadMXBean();
         long tid = Thread.currentThread().getId();
         bean.getThreadAllocatedBytes(tid);
+        // Some Java 8 MXBeans allocate arrays for each counter read. Measure the probe alone.
+        long probe = Long.MAX_VALUE;
+        for (int sample = 0; sample < 16; sample++) {
+            long startSample = bean.getThreadAllocatedBytes(tid);
+            probe = Math.min(probe, bean.getThreadAllocatedBytes(tid) - startSample);
+        }
         long before = bean.getThreadAllocatedBytes(tid);
         long acc = hashLoop(slice, tupleResult, 10_000);
         long after = bean.getThreadAllocatedBytes(tid);
@@ -71,7 +77,7 @@ public class ReadOnlyBufferCapacityHashTest {
         assertEquals(
                 "Steady-state hashing beyond limit on a read-only heap buffer must not allocate (warm="
                         + warm + ", acc=" + acc + ")",
-                0L, after - before);
+                0L, after - before - probe);
         assertEquals(3, slice.position());
         assertEquals(5, slice.limit());
         assertEquals(ByteOrder.BIG_ENDIAN, slice.order());
