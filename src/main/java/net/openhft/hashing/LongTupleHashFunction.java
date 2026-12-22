@@ -437,8 +437,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      */
     public void hashBooleans(final boolean[] input,
                              final int off, final int len, final long[] result) {
@@ -449,6 +449,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      * @see #hashBooleans(boolean[], int, int, long[])
      */
     @NotNull
@@ -497,8 +499,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      */
     public void hashBytes(final byte[] input, final int off, final int len, final long[] result) {
         checkArrayOffs(input.length, off, len);
@@ -508,6 +510,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      * @see #hashBytes(byte[], int, int, long[])
      */
     @NotNull
@@ -545,8 +549,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      * <p>This method doesn't alter the state (mark, position, limit or order) of the given
      * {@code ByteBuffer}.
      *
-     * <p>Default implementation delegates to {@link #hash(Object, Access, long, long, long[])}
-     * method using {@linkplain Access#unsafe() unsafe} {@code Access}.
+     * <p>The range is relative to the start of this buffer, including for a slice.
+     * Its upper bound is the capacity. The current position and limit do not restrict it.
      *
      * <p>The {@code result} array should be always created by {@link #newResultArray} method. When
      * storing, the {@code result[0 .. newResultArray().length-1]} will be accessed, the rest
@@ -560,8 +564,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.capacity()}
+     *                                   or {@code len < 0}
      */
     public void hashBytes(final ByteBuffer input,
                           final int off, final int len, final long[] result) {
@@ -572,6 +576,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.capacity()}
+     *                                   or {@code len < 0}
      * @see #hashBytes(ByteBuffer, int, int, long[])
      */
     @NotNull
@@ -599,8 +605,6 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
      */
     public void hashMemory(final long address, final long len, final long[] result) {
         unsafeHash(this, null, address, len, result);
@@ -658,8 +662,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      */
     public void hashChars(final char[] input, final int off, final int len, final long[] result) {
         checkArrayOffs(input.length, off, len);
@@ -669,6 +673,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      * @see #hashChars(char[], int, int, long[])
      */
     @NotNull
@@ -720,8 +726,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length()}
+     *                                   or {@code len < 0}
      */
     public void hashChars(final String input, final int off, final int len, final long[] result) {
         checkArrayOffs(input.length(), off, len);
@@ -731,6 +737,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length()}
+     *                                   or {@code len < 0}
      * @see #hashChars(String, int, int, long[])
      */
     @NotNull
@@ -781,8 +789,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length()}
+     *                                   or {@code len < 0}
      */
     public <T extends CharSequence> void hashChars(final T input, final int off, final int len,
                                                    final long[] result) {
@@ -793,6 +801,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length()}
+     *                                   or {@code len < 0}
      * @see #hashChars(CharSequence, int, int, long[])
      */
     @NotNull
@@ -843,8 +853,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      */
     public void hashShorts(final short[] input, final int off, final int len, final long[] result) {
         checkArrayOffs(input.length, off, len);
@@ -854,6 +864,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      * @see #hashShorts(short[], int, int, long[])
      */
     @NotNull
@@ -904,8 +916,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      */
     public void hashInts(final int[] input, final int off, final int len, final long[] result) {
         checkArrayOffs(input.length, off, len);
@@ -915,6 +927,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      * @see #hashInts(int[], int, int, long[])
      */
     @NotNull
@@ -965,8 +979,8 @@ public abstract class LongTupleHashFunction implements Serializable {
      *               should be alloced by {@link #newResultArray}
      * @throws NullPointerException if {@code result == null}
      * @throws IllegalArgumentException if {@code result.length < newResultArray().length}
-     * @throws IllegalArgumentException if {@code off < 0} or {@code off + len > input.length}
-     *                                  or {@code len < 0}
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      */
     public void hashLongs(final long[] input, final int off, final int len, final long[] result) {
         checkArrayOffs(input.length, off, len);
@@ -976,6 +990,8 @@ public abstract class LongTupleHashFunction implements Serializable {
     /**
      * The result array is allocated on the fly.
      *
+     * @throws IndexOutOfBoundsException if {@code off < 0} or {@code off + len > input.length}
+     *                                   or {@code len < 0}
      * @see #hashLongs(long[], int, int, long[])
      */
     @NotNull
@@ -1007,6 +1023,14 @@ public abstract class LongTupleHashFunction implements Serializable {
         } else if (input instanceof DirectBuffer) {
             unsafeHash(f, null, ((DirectBuffer) input).address() + off, len, result);
         } else {
+            final byte[] hb = Util.heapBufferArray(input);
+            if (hb != null) {
+                final int arrayOffset = Util.heapBufferArrayOffset(input);
+                if (arrayOffset >= 0 && (long) arrayOffset + input.capacity() <= hb.length) {
+                    unsafeHash(f, hb, BYTE_BASE + arrayOffset + off, len, result);
+                    return;
+                }
+            }
             f.hash(input, BYTE_BUF_ACCESS, off, len, result);
         }
     }
