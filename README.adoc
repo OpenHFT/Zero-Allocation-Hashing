@@ -67,7 +67,7 @@ Throughput is for a repeatedly hashed 8 KiB byte array. The final column is aver
 |`murmur_3()` |13.81 |2.861
 |===
 
-See the link:src/main/docs/performance-benchmarks.adoc#long-hash-benchmark[benchmark setup, confidence intervals and raw measurements].
+See the link:src/main/docs/performance-benchmarks.adoc#long-hash-benchmark[benchmark setup and confidence intervals].
 
 === When to use Zero-Allocation Hashing
 

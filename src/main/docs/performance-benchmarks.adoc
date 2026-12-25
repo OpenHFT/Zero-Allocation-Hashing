@@ -33,7 +33,6 @@ Errors are JMH's 99.9% confidence interval half-widths. Multiply 8 KiB ops/ms by
 |===
 
 In the 8 KiB run, `farmUo()` fork 3 averaged 2,549.4 ops/ms versus 2,730.4 ops/ms across forks 1 and 2, widening its 99.9% confidence interval half-width to 94.5 ops/ms.
-Raw per-iteration JMH scores are archived with the pull request rather than committed to the repository.
 
 Run from the repository root on Linux with Maven and a JDK. Select an available logical CPU on the host.
 
