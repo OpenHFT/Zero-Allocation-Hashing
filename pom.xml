@@ -343,7 +343,6 @@
             </activation>
             <properties>
                 <project.jdk.min-version>1.${project.target.release}</project.jdk.min-version>
-                <maven.bundle.plugin.version>3.5.1</maven.bundle.plugin.version>
                 <doclint />
             </properties>
         </profile>
