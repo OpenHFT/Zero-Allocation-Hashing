@@ -3,6 +3,7 @@
  */
 package net.openhft.hashing;
 
+import java.lang.reflect.Field;
 import java.nio.ByteBuffer;
 import sun.nio.ch.DirectBuffer;
 
@@ -67,9 +68,38 @@ final class Util {
         }
     }
 
+    private static final long BYTE_BUFFER_HB_OFFSET;
+    private static final long BYTE_BUFFER_OFFSET_OFFSET;
+
+    static {
+        long hbOffset = -1L;
+        long offsetOffset = -1L;
+        try {
+            final Field hbField = ByteBuffer.class.getDeclaredField("hb");
+            final Field offsetField = ByteBuffer.class.getDeclaredField("offset");
+            hbOffset = UnsafeAccess.UNSAFE.objectFieldOffset(hbField);
+            offsetOffset = UnsafeAccess.UNSAFE.objectFieldOffset(offsetField);
+        } catch (final Throwable ignore) {
+            hbOffset = -1L;
+            offsetOffset = -1L;
+        }
+        BYTE_BUFFER_HB_OFFSET = hbOffset;
+        BYTE_BUFFER_OFFSET_OFFSET = offsetOffset;
+    }
+
     static void checkArrayOffs(final int arrayLength, final int off, final int len) {
         if (len < 0 || off < 0 || off + len > arrayLength || off + len < 0)
             throw new IndexOutOfBoundsException();
+    }
+
+    static byte[] heapBufferArray(@NotNull final ByteBuffer input) {
+        if (BYTE_BUFFER_HB_OFFSET < 0)
+            return null;
+        return (byte[]) UnsafeAccess.UNSAFE.getObject(input, BYTE_BUFFER_HB_OFFSET);
+    }
+
+    static int heapBufferArrayOffset(@NotNull final ByteBuffer input) {
+        return UnsafeAccess.UNSAFE.getInt(input, BYTE_BUFFER_OFFSET_OFFSET);
     }
 
     static long getDirectBufferAddress(@NotNull final ByteBuffer buff) {
